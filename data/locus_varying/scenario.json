@@ -1,0 +1,23 @@
+{
+ "scenario": "locus_varying",
+ "description": "How much effects are shared differs from block to block: r_g = 0.97 on even-numbered LD blocks and 0.10 on odd-numbered ones. The right source weighting varies along the genome.",
+ "n_replicates": 10,
+ "n_individuals": 4000,
+ "n_variants": 1000,
+ "n_sources": 10,
+ "n_windows": 10,
+ "heritability": 0.6,
+ "split_sizes": {
+  "train": 2000,
+  "validation": 800,
+  "test": 1200
+ },
+ "source_cohorts": {
+  "EUR": 20000,
+  "AFR": 5000,
+  "EAS": 5000,
+  "SAS": 3000,
+  "AMR": 1000
+ },
+ "note": "Test phenotypes are withheld (NaN in labels.npz)."
+}

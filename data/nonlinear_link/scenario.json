@@ -1,0 +1,23 @@
+{
+ "scenario": "nonlinear_link",
+ "description": "Effects are nearly shared (r_g = 0.95) but the trait is a non-linear function of genetic liability: y depends on z + 0.40(z^2 - 1) + 0.50 z*age, where z is the standardised genetic value. A linear mixture is misspecified.",
+ "n_replicates": 10,
+ "n_individuals": 4000,
+ "n_variants": 1000,
+ "n_sources": 10,
+ "n_windows": 10,
+ "heritability": 0.6,
+ "split_sizes": {
+  "train": 2000,
+  "validation": 800,
+  "test": 1200
+ },
+ "source_cohorts": {
+  "EUR": 20000,
+  "AFR": 5000,
+  "EAS": 5000,
+  "SAS": 3000,
+  "AMR": 1000
+ },
+ "note": "Test phenotypes are withheld (NaN in labels.npz)."
+}
