@@ -80,13 +80,18 @@ def run(data, out, scores=None, train_size=None, replicate=0):
     Sv, _, Cv, yv, iv = d.part('val')
     St, _, Ct, _, it = d.part('test')
     rows=[]
+    val_pred = pd.DataFrame({'iid': iv})
     for name, predict in models.items():
         pv = predict(Sv, Cv, d.dosage[iv].astype(float))
         pt = predict(St, Ct, d.dosage[it].astype(float))
+        val_pred[name] = pv
         rows.append({'method': name, 'validation_incremental_r2': incremental_r2(yv,pv,Cv),
                      'validation_mse': np.mean((yv-pv)**2), 'n_train': len(y)})
         pd.DataFrame({'iid': it, 'prediction': pt}).to_csv(out/f'{name}_predictions.csv',index=False)
-    result=pd.DataFrame(rows); result.to_csv(out/'validation_metrics.csv',index=False)
+    val_pred.to_csv(out/'validation_predictions.csv',index=False)
+    result=pd.DataFrame(rows)
+    result['best_single_source']=d.panel[best_k]
+    result.to_csv(out/'validation_metrics.csv',index=False)
     # A plotting-ready gate table; actual plotting remains student work.
     weights=moe.mixing(Cv)
     gate=pd.DataFrame(weights,columns=d.panel)

@@ -1,0 +1,5 @@
+method,validation_incremental_r2,validation_mse,n_train,best_single_source
+best_single,0.03572425732633977,0.2757100416704576,500,SAS_viprs
+multiprs,0.10314112250268082,0.2519920047393554,500,SAS_viprs
+genotype_ridge,0.02797159061574439,0.2980592117074815,500,SAS_viprs
+stage2_moe,0.10170374010761773,0.25094163001298947,500,SAS_viprs

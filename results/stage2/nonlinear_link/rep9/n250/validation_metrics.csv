@@ -1,0 +1,5 @@
+method,validation_incremental_r2,validation_mse,n_train,best_single_source
+best_single,0.07389296838504744,0.12133488373966887,250,EUR_viprs
+multiprs,0.11017805901855127,0.11181496983134366,250,EUR_viprs
+genotype_ridge,0.010603741606458494,0.14270729456080994,250,EUR_viprs
+stage2_moe,0.0844264513295675,0.12121715573657775,250,EUR_viprs

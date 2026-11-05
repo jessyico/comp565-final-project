@@ -1,0 +1,17 @@
+scenario,n_train,runs,gate_finite,gate_nonnegative,gate_max_sum_error,em_iterations_max,runs_hitting_em_cap,loglik_decrease_steps
+ancestry_dependent,250,10,True,True,5.551115123125784e-16,40,10,0
+ancestry_dependent,500,10,True,True,6.661338147750939e-16,40,10,0
+ancestry_dependent,1000,10,True,True,5.551115123125784e-16,40,10,0
+ancestry_dependent,2000,10,True,True,5.551115123125784e-16,40,10,0
+locus_varying,250,10,True,True,6.661338147750939e-16,40,10,0
+locus_varying,500,10,True,True,6.661338147750939e-16,40,10,0
+locus_varying,1000,10,True,True,5.551115123125784e-16,40,10,0
+locus_varying,2000,10,True,True,6.661338147750939e-16,40,10,0
+nonlinear_link,250,10,True,True,5.551115123125784e-16,40,10,0
+nonlinear_link,500,10,True,True,6.661338147750939e-16,40,10,0
+nonlinear_link,1000,10,True,True,5.551115123125784e-16,40,10,0
+nonlinear_link,2000,10,True,True,6.661338147750939e-16,40,10,0
+shared_effects,250,10,True,True,5.551115123125784e-16,40,10,0
+shared_effects,500,10,True,True,5.551115123125784e-16,40,10,0
+shared_effects,1000,10,True,True,6.661338147750939e-16,40,10,0
+shared_effects,2000,10,True,True,5.551115123125784e-16,40,10,0

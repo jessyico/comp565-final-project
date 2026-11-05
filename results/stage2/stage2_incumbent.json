@@ -1,0 +1,190 @@
+{
+  "model": "provided compact MoEPRS (moeprs.py), unchanged",
+  "settings": {
+    "n_pc": 10,
+    "l2_gate": 0.01,
+    "gate": "linear",
+    "expert": "linear",
+    "n_em": 40,
+    "seed": 0
+  },
+  "experts": [
+    "EUR_viprs",
+    "AFR_viprs",
+    "EAS_viprs",
+    "SAS_viprs",
+    "AMR_viprs"
+  ],
+  "expert_scores": "results/stage1/<scenario>/rep<r>/target_scores.csv",
+  "training": "full training split (n=2000)",
+  "runs": {
+    "shared_effects": {
+      "rep0": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep0\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep0\\n2000\\stage2_config.json"
+      },
+      "rep1": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep1\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep1\\n2000\\stage2_config.json"
+      },
+      "rep2": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep2\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep2\\n2000\\stage2_config.json"
+      },
+      "rep3": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep3\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep3\\n2000\\stage2_config.json"
+      },
+      "rep4": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep4\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep4\\n2000\\stage2_config.json"
+      },
+      "rep5": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep5\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep5\\n2000\\stage2_config.json"
+      },
+      "rep6": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep6\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep6\\n2000\\stage2_config.json"
+      },
+      "rep7": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep7\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep7\\n2000\\stage2_config.json"
+      },
+      "rep8": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep8\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep8\\n2000\\stage2_config.json"
+      },
+      "rep9": {
+        "test_predictions": "results\\stage2\\shared_effects\\rep9\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\shared_effects\\rep9\\n2000\\stage2_config.json"
+      }
+    },
+    "ancestry_dependent": {
+      "rep0": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep0\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep0\\n2000\\stage2_config.json"
+      },
+      "rep1": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep1\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep1\\n2000\\stage2_config.json"
+      },
+      "rep2": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep2\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep2\\n2000\\stage2_config.json"
+      },
+      "rep3": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep3\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep3\\n2000\\stage2_config.json"
+      },
+      "rep4": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep4\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep4\\n2000\\stage2_config.json"
+      },
+      "rep5": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep5\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep5\\n2000\\stage2_config.json"
+      },
+      "rep6": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep6\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep6\\n2000\\stage2_config.json"
+      },
+      "rep7": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep7\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep7\\n2000\\stage2_config.json"
+      },
+      "rep8": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep8\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep8\\n2000\\stage2_config.json"
+      },
+      "rep9": {
+        "test_predictions": "results\\stage2\\ancestry_dependent\\rep9\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\ancestry_dependent\\rep9\\n2000\\stage2_config.json"
+      }
+    },
+    "locus_varying": {
+      "rep0": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep0\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep0\\n2000\\stage2_config.json"
+      },
+      "rep1": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep1\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep1\\n2000\\stage2_config.json"
+      },
+      "rep2": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep2\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep2\\n2000\\stage2_config.json"
+      },
+      "rep3": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep3\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep3\\n2000\\stage2_config.json"
+      },
+      "rep4": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep4\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep4\\n2000\\stage2_config.json"
+      },
+      "rep5": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep5\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep5\\n2000\\stage2_config.json"
+      },
+      "rep6": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep6\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep6\\n2000\\stage2_config.json"
+      },
+      "rep7": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep7\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep7\\n2000\\stage2_config.json"
+      },
+      "rep8": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep8\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep8\\n2000\\stage2_config.json"
+      },
+      "rep9": {
+        "test_predictions": "results\\stage2\\locus_varying\\rep9\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\locus_varying\\rep9\\n2000\\stage2_config.json"
+      }
+    },
+    "nonlinear_link": {
+      "rep0": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep0\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep0\\n2000\\stage2_config.json"
+      },
+      "rep1": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep1\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep1\\n2000\\stage2_config.json"
+      },
+      "rep2": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep2\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep2\\n2000\\stage2_config.json"
+      },
+      "rep3": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep3\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep3\\n2000\\stage2_config.json"
+      },
+      "rep4": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep4\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep4\\n2000\\stage2_config.json"
+      },
+      "rep5": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep5\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep5\\n2000\\stage2_config.json"
+      },
+      "rep6": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep6\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep6\\n2000\\stage2_config.json"
+      },
+      "rep7": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep7\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep7\\n2000\\stage2_config.json"
+      },
+      "rep8": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep8\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep8\\n2000\\stage2_config.json"
+      },
+      "rep9": {
+        "test_predictions": "results\\stage2\\nonlinear_link\\rep9\\n2000\\stage2_moe_predictions.csv",
+        "config": "results\\stage2\\nonlinear_link\\rep9\\n2000\\stage2_config.json"
+      }
+    }
+  }
+}
