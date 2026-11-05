@@ -1,5 +1,5 @@
 """Stage 3 agent: Qwen chooses MoEPRS experiments and Python fits them with 3-fold CV."""
-import argparse, json, time
+import argparse, json, re, time
 from pathlib import Path
 
 from harness import Dataset
@@ -57,6 +57,21 @@ def main():
         drop = {'config', 'seconds', 'total_fit_attempts', 'residual_genetic_squared_correlation'}
         return {k: v for k, v in rec.items() if k not in drop}
 
+    def cites_real_value(text):
+        """True if the text quotes (to its own precision) a number present in the evidence."""
+        vals = []
+        for r in ev.records.values():
+            for v in r.values():
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    vals.append(float(v))
+                elif isinstance(v, list):
+                    vals += [float(x) for x in v]
+        for tok in re.findall(r'-?\d*\.\d+', text):
+            tol = 10 ** -len(tok.split('.')[1])
+            if any(abs(v - float(tok)) <= tol for v in vals):
+                return True
+        return False
+
     def evaluate_candidate(n_pc: int, l2_gate: float, gate: str, expert: str,
                            mechanism: str, predicted_change: str) -> str:
         """Fit one permitted MoE configuration with 3-fold CV and compare it with Stage 2.
@@ -73,8 +88,9 @@ def main():
             raise ValueError(f'Too vague. You wrote mechanism="{mechanism}". Write one sentence citing a number, '
                              'e.g. mechanism="link_curvature_z=1.38 hints at a curved link", '
                              'predicted_change="link_curvature_z moves toward 0 and paired_mse_gain > 0".')
-        if not any(ch.isdigit() for ch in str(mechanism)):
-            raise ValueError('The mechanism must cite a diagnostic value (a number) from the evidence.')
+        if not cites_real_value(str(mechanism)):
+            raise ValueError('The mechanism must quote a number that actually appears in the evidence so far '
+                             '(copy it from a returned field). Do not reuse the example number.')
         name = f'pc{int(n_pc)}_l2{float(l2_gate):g}_{gate}_{expert}'
         if name in ev.records:
             state['repeats'] += 1
@@ -107,6 +123,9 @@ def main():
             raise ValueError('Test at least two candidates besides Stage 2 before selecting.')
         if name not in ev.predictions:
             raise ValueError(f'{name} was not successfully evaluated. Use get_history.')
+        if name != ev.baseline_name and ev.records[name]['paired_mse_gain'] <= 0:
+            raise ValueError(f'{name} is worse than Stage 2 out-of-fold (paired_mse_gain <= 0). '
+                             'Select Stage 2 or a candidate with a positive gain.')
         state['selected'] = {'name': name, 'reason': reason}
         return json.dumps(state['selected'])
 
