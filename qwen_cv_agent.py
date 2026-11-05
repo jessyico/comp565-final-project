@@ -66,11 +66,13 @@ def main():
             l2_gate: Gate penalty. One of 0.001, 0.01, 0.1, 1.0.
             gate: Gate family. "linear" or "quadratic".
             expert: Expert family. "linear" or "power".
-            mechanism: Which part of the model you believe is wrong, citing a diagnostic value.
-            predicted_change: Which returned field should change, and in which direction, if you are right.
+            mechanism: One sentence naming the model part you suspect and the number behind it, e.g. "link_curvature_z=1.38 hints at a curved link".
+            predicted_change: One sentence naming a returned field and its direction, e.g. "link_curvature_z moves toward 0 and paired_mse_gain > 0".
         """
         if len(str(mechanism).strip()) < 20 or len(str(predicted_change).strip()) < 15:
-            raise ValueError('Give a specific mechanism (cite a diagnostic) and a predicted change.')
+            raise ValueError(f'Too vague. You wrote mechanism="{mechanism}". Write one sentence citing a number, '
+                             'e.g. mechanism="link_curvature_z=1.38 hints at a curved link", '
+                             'predicted_change="link_curvature_z moves toward 0 and paired_mse_gain > 0".')
         if not any(ch.isdigit() for ch in str(mechanism)):
             raise ValueError('The mechanism must cite a diagnostic value (a number) from the evidence.')
         name = f'pc{int(n_pc)}_l2{float(l2_gate):g}_{gate}_{expert}'
@@ -101,6 +103,8 @@ def main():
             name: Name of an evaluated candidate, e.g. pc10_l20.01_linear_linear for Stage 2.
             reason: Evidence for this choice, including gain divided by its SE.
         """
+        if ev.used < 3:
+            raise ValueError('Test at least two candidates besides Stage 2 before selecting.')
         if name not in ev.predictions:
             raise ValueError(f'{name} was not successfully evaluated. Use get_history.')
         state['selected'] = {'name': name, 'reason': reason}
