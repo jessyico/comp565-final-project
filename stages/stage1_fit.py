@@ -81,10 +81,10 @@ if __name__ == "__main__":
 
     scores = pd.DataFrame(
         S_viprs,
-        columns=["PRS_" + pop for pop in SOURCES]
+        columns=[f"{pop}_viprs" for pop in SOURCES]
     )
 
-    scores.insert(0, "id", np.arange(len(scores)))
+    scores.insert(0, "iid", np.arange(len(scores)))
 
     # Create folder to save results
     output_dir = Path("results/stage1") / d.scenario / f"rep{d.replicate}"
