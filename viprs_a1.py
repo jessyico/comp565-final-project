@@ -33,7 +33,8 @@ def viprs(beta_marg, R, N, block_of_snp, h2=0.6, max_cycles=200, tolerance=1e-6)
     gamma = np.full(M, 0.01)
 
     # Initialize hyperparameters
-    tau_e = 1.0
+    # Initialize hyperparameters
+    tau_e = 1.0 / (1.0 - h2)   # residual variance = 1 - h2 for a standardized phenotype
     pi = 0.01
 
     # Prior expected genetic variance approximately h2
@@ -51,7 +52,6 @@ def viprs(beta_marg, R, N, block_of_snp, h2=0.6, max_cycles=200, tolerance=1e-6)
 
             # Extract marginal effects and LD matrix in block
             beta_block = beta_marg[idx]
-            R_block = R[np.ix_(idx, idx)]
 
             # Expected SNP effects in block
             w_block = expected_beta[idx].copy()

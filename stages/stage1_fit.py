@@ -11,12 +11,9 @@ import os, sys
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# from simulate.prs import viprs
-from viprs_a1 import viprs
+from simulate.prs import viprs
 from models import incremental_r2
 from harness import Dataset
-
-from pathlib import Path
 
 SOURCES = ["EUR", "AFR", "EAS", "SAS", "AMR"]
 
@@ -56,11 +53,7 @@ if __name__ == "__main__":
     ap.add_argument("--replicate", type=int, default=0)
     a = ap.parse_args()
     d = Dataset(a.scenario, a.replicate)
-
-    # Save VIPRS weights
     W = fit_sources(d)
-
-    # Get transfer table
     tab = transfer_table(d, W)
     pd.set_option("display.width", 160)
     print(f"Stage 1, {d.scenario} replicate {d.replicate}")
@@ -68,46 +61,3 @@ if __name__ == "__main__":
     print(tab.round(4).to_string())
     print("\n  diagonal (ancestry-matched):",
           {p: round(float(tab.loc[p, p]), 4) for p in SOURCES if p in tab.columns})
-
-    # Target genotype matrix
-    X = d.dosage
-
-    # Apply 5 VIPRS weight vectors to compute score
-    S_viprs = np.column_stack([
-        X @ W[pop]
-        for pop in SOURCES
-    ])
-    print(S_viprs.shape)
-
-    scores = pd.DataFrame(
-        S_viprs,
-        columns=[f"{pop}_viprs" for pop in SOURCES]
-    )
-
-    scores.insert(0, "iid", np.arange(len(scores)))
-
-    # Create folder to save results
-    output_dir = Path("results/stage1") / d.scenario / f"rep{d.replicate}"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    # Save five VIPRS weight vectors
-    np.savez(
-        output_dir / "viprs_weights.npz",
-        **W
-    )
-
-    # Save five target PRS columns
-    scores.to_csv(
-        output_dir / "target_scores.csv",
-        index=False
-    )
-
-    # Save 5 x 6 transfer matrix
-    tab.to_csv(
-        output_dir / "transfer_matrix.csv"
-    )
-
-    ev = d.eval_cohort("EUR")
-
-    print(ev.keys())
-    print(ev["covariates"].shape)
