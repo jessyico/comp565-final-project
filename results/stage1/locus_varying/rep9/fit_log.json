@@ -1,0 +1,33 @@
+{
+  "scenario": "locus_varying",
+  "replicate": 9,
+  "method": "viprs_a1.viprs (adapted Assignment 1 VIPRS)",
+  "h2": 0.6,
+  "tau_e": 2.5,
+  "fit_seconds": {
+    "EUR": 0.48,
+    "AFR": 0.35,
+    "EAS": 0.69,
+    "SAS": 0.53,
+    "AMR": 0.92
+  },
+  "transfer_covariates": [
+    "age",
+    "sex"
+  ],
+  "checks": {
+    "EUR_weight_corr_supplied": 0.9785,
+    "EUR_score_corr_supplied": 0.9865,
+    "AFR_weight_corr_supplied": 0.976,
+    "AFR_score_corr_supplied": 0.9738,
+    "EAS_weight_corr_supplied": 0.9701,
+    "EAS_score_corr_supplied": 0.9761,
+    "SAS_weight_corr_supplied": 0.9649,
+    "SAS_score_corr_supplied": 0.9691,
+    "AMR_weight_corr_supplied": 0.9327,
+    "AMR_score_corr_supplied": 0.9492,
+    "train_score_mean_max_abs": 3.397282455352979e-17,
+    "train_score_sd_max_dev": 1.9984014443252818e-15,
+    "all_finite": true
+  }
+}

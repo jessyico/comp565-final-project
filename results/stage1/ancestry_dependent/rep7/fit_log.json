@@ -1,0 +1,33 @@
+{
+  "scenario": "ancestry_dependent",
+  "replicate": 7,
+  "method": "viprs_a1.viprs (adapted Assignment 1 VIPRS)",
+  "h2": 0.6,
+  "tau_e": 2.5,
+  "fit_seconds": {
+    "EUR": 0.58,
+    "AFR": 0.35,
+    "EAS": 0.58,
+    "SAS": 0.49,
+    "AMR": 0.92
+  },
+  "transfer_covariates": [
+    "age",
+    "sex"
+  ],
+  "checks": {
+    "EUR_weight_corr_supplied": 0.9854,
+    "EUR_score_corr_supplied": 0.9869,
+    "AFR_weight_corr_supplied": 0.9824,
+    "AFR_score_corr_supplied": 0.9789,
+    "EAS_weight_corr_supplied": 0.9641,
+    "EAS_score_corr_supplied": 0.971,
+    "SAS_weight_corr_supplied": 0.9449,
+    "SAS_score_corr_supplied": 0.9514,
+    "AMR_weight_corr_supplied": 0.9034,
+    "AMR_score_corr_supplied": 0.938,
+    "train_score_mean_max_abs": 7.130407375655068e-17,
+    "train_score_sd_max_dev": 8.881784197001252e-16,
+    "all_finite": true
+  }
+}
