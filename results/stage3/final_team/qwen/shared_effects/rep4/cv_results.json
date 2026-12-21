@@ -1,0 +1,339 @@
+{
+  "proposed": "pc10_l20.1_quadratic_linear",
+  "selected": "pc10_l20.01_linear_linear",
+  "confirmation": {
+    "pc10_l20.01_linear_linear": {
+      "validation_mse": 0.2650184809703695,
+      "validation_incremental_r2": 0.1261200582741563
+    },
+    "pc10_l20.1_quadratic_linear": {
+      "validation_mse": 0.2672386018144941,
+      "validation_incremental_r2": 0.12061686744146127
+    }
+  },
+  "confirmation_rule": "fallback if validation MSE is worse than Stage 2",
+  "candidate_evaluations": 8,
+  "fit_attempts": 26,
+  "experiments": [
+    {
+      "name": "pc10_l20.01_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Required Stage 2 baseline",
+      "oof_incremental_r2": 0.12093397895753544,
+      "oof_mse": 0.2887779769774974,
+      "paired_mse_gain": 0.0,
+      "conditional_gain_se": 0.0,
+      "residual_pc1_correlation": 0.0008207327465611502,
+      "residual_genetic_squared_correlation": -0.006047794117220735,
+      "prs_x_pc_interaction_p": 0.4463279341238862,
+      "link_curvature_z": -0.27007167171515367,
+      "resid_mean_by_genetic_quintile": [
+        0.0093,
+        -0.0032,
+        -0.0106,
+        0.03,
+        0.0038
+      ],
+      "resid_quintile_noise_se": 0.0269,
+      "gain_by_pc1_tercile": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 1.5603430999908596,
+      "candidate_evaluations_used": 1,
+      "total_fit_attempts": 3
+    },
+    {
+      "name": "pc10_l20.01_quadratic_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "quadratic",
+        "expert": "linear"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: quadratic gate may better capture curvature and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.11479741559995282,
+      "oof_mse": 0.29256174715639,
+      "paired_mse_gain": -0.0037837701788925775,
+      "conditional_gain_se": 0.001334904341449826,
+      "residual_pc1_correlation": -0.0012704402147585409,
+      "residual_genetic_squared_correlation": 0.005088998543819221,
+      "prs_x_pc_interaction_p": 0.5448303582501917,
+      "link_curvature_z": 0.257375267787833,
+      "resid_mean_by_genetic_quintile": [
+        0.0275,
+        0.0162,
+        -0.0018,
+        0.0212,
+        -0.0305
+      ],
+      "resid_quintile_noise_se": 0.027,
+      "gain_by_pc1_tercile": [
+        -0.00399,
+        -0.00204,
+        -0.00532
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00254,
+        0.00216,
+        0.00223
+      ],
+      "seconds": 1.7622572999971453,
+      "candidate_evaluations_used": 2,
+      "total_fit_attempts": 6
+    },
+    {
+      "name": "pc10_l20.01_linear_power",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "linear",
+        "expert": "power"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: power expert may better capture curvature and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.11397838342148381,
+      "oof_mse": 0.29157011527061627,
+      "paired_mse_gain": -0.0027921382931188465,
+      "conditional_gain_se": 0.0010846311029449524,
+      "residual_pc1_correlation": 0.004592535280269425,
+      "residual_genetic_squared_correlation": -0.013406474637617799,
+      "prs_x_pc_interaction_p": 0.35559252149277315,
+      "link_curvature_z": -0.604071409971814,
+      "resid_mean_by_genetic_quintile": [
+        -0.0212,
+        -0.0201,
+        -0.0069,
+        0.0431,
+        0.0298
+      ],
+      "resid_quintile_noise_se": 0.027,
+      "gain_by_pc1_tercile": [
+        -0.00484,
+        -0.00034,
+        -0.00319
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00199,
+        0.00178,
+        0.00186
+      ],
+      "seconds": 1.5931849000044167,
+      "candidate_evaluations_used": 3,
+      "total_fit_attempts": 9
+    },
+    {
+      "name": "pc10_l20.01_quadratic_power",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "quadratic",
+        "expert": "power"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: power expert with quadratic gate may better capture curvature and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.1069779797585948,
+      "oof_mse": 0.2957114743705955,
+      "paired_mse_gain": -0.0069334973930980605,
+      "conditional_gain_se": 0.0016951518739747138,
+      "residual_pc1_correlation": 0.0027717714390262786,
+      "residual_genetic_squared_correlation": -0.02316058497230305,
+      "prs_x_pc_interaction_p": 0.3986513849554006,
+      "link_curvature_z": -0.8087732007695635,
+      "resid_mean_by_genetic_quintile": [
+        0.0166,
+        -0.0251,
+        -0.0117,
+        0.0504,
+        -0.0056
+      ],
+      "resid_quintile_noise_se": 0.0272,
+      "gain_by_pc1_tercile": [
+        -0.00884,
+        -0.00178,
+        -0.01017
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00317,
+        0.00274,
+        0.00287
+      ],
+      "seconds": 1.8419523000193294,
+      "candidate_evaluations_used": 4,
+      "total_fit_attempts": 12
+    },
+    {
+      "name": "pc10_l20.1_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.1,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: increasing l2_gate to 0.1 may regularize better and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.11942606741751294,
+      "oof_mse": 0.2891111747382606,
+      "paired_mse_gain": -0.000333197760763172,
+      "conditional_gain_se": 0.0011609039386421475,
+      "residual_pc1_correlation": 0.0011646401301814218,
+      "residual_genetic_squared_correlation": -0.006223789334403643,
+      "prs_x_pc_interaction_p": 0.0038311265740685,
+      "link_curvature_z": -0.35342453373983307,
+      "resid_mean_by_genetic_quintile": [
+        -0.0247,
+        -0.0074,
+        0.0101,
+        0.031,
+        0.0115
+      ],
+      "resid_quintile_noise_se": 0.0269,
+      "gain_by_pc1_tercile": [
+        -0.00087,
+        -0.00064,
+        0.00051
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00219,
+        0.00193,
+        0.0019
+      ],
+      "seconds": 1.1418487000046298,
+      "candidate_evaluations_used": 5,
+      "total_fit_attempts": 15
+    },
+    {
+      "name": "pc10_l20.001_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.001,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: decreasing l2_gate to 0.001 may allow more flexibility and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.11601408280761671,
+      "oof_mse": 0.2915864963520148,
+      "paired_mse_gain": -0.0028085193745173162,
+      "conditional_gain_se": 0.0009235752927327743,
+      "residual_pc1_correlation": 0.0007678219786755738,
+      "residual_genetic_squared_correlation": 0.0013964398589955459,
+      "prs_x_pc_interaction_p": 0.8859960176102005,
+      "link_curvature_z": -0.009000661859134722,
+      "resid_mean_by_genetic_quintile": [
+        0.0281,
+        0.0032,
+        0.0072,
+        0.0189,
+        -0.02
+      ],
+      "resid_quintile_noise_se": 0.027,
+      "gain_by_pc1_tercile": [
+        -0.00249,
+        -0.00268,
+        -0.00326
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0018,
+        0.00152,
+        0.00147
+      ],
+      "seconds": 1.5667870999895968,
+      "candidate_evaluations_used": 6,
+      "total_fit_attempts": 18
+    },
+    {
+      "name": "pc10_l20.1_quadratic_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.1,
+        "gate": "quadratic",
+        "expert": "linear"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: increasing l2_gate to 0.1 with quadratic gate may balance flexibility and regularization and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.12171634605390313,
+      "oof_mse": 0.2882150169375979,
+      "paired_mse_gain": 0.0005629600398995276,
+      "conditional_gain_se": 0.0010096600340571708,
+      "residual_pc1_correlation": 0.0012313963197289621,
+      "residual_genetic_squared_correlation": -0.007624651895052401,
+      "prs_x_pc_interaction_p": 0.032702368382826905,
+      "link_curvature_z": -0.384322882968704,
+      "resid_mean_by_genetic_quintile": [
+        -0.0191,
+        -0.0067,
+        0.0097,
+        0.0309,
+        0.0057
+      ],
+      "resid_quintile_noise_se": 0.0268,
+      "gain_by_pc1_tercile": [
+        0.00068,
+        0.00087,
+        0.00014
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00199,
+        0.0016,
+        0.00163
+      ],
+      "seconds": 1.5013971999869682,
+      "candidate_evaluations_used": 7,
+      "total_fit_attempts": 21
+    },
+    {
+      "name": "pc10_l20.001_quadratic_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.001,
+        "gate": "quadratic",
+        "expert": "linear"
+      },
+      "reason": "MECHANISM: link_curvature_z=-0.27 suggests a slightly curved genetic link | PREDICTION: decreasing l2_gate to 0.001 with quadratic gate may allow more flexibility and paired_mse_gain > 0",
+      "oof_incremental_r2": 0.09982214687239044,
+      "oof_mse": 0.3027382296805906,
+      "paired_mse_gain": -0.0139602527030932,
+      "conditional_gain_se": 0.0024202318181989983,
+      "residual_pc1_correlation": -0.006202878247312933,
+      "residual_genetic_squared_correlation": 0.011279749103065232,
+      "prs_x_pc_interaction_p": 0.8241899053032565,
+      "link_curvature_z": 0.4773959208784991,
+      "resid_mean_by_genetic_quintile": [
+        0.093,
+        0.0062,
+        -0.006,
+        0.0018,
+        -0.0538
+      ],
+      "resid_quintile_noise_se": 0.0275,
+      "gain_by_pc1_tercile": [
+        -0.01668,
+        -0.01069,
+        -0.0145
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00457,
+        0.00407,
+        0.00391
+      ],
+      "seconds": 1.6842882999917492,
+      "candidate_evaluations_used": 8,
+      "total_fit_attempts": 24
+    }
+  ]
+}

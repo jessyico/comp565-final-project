@@ -12,7 +12,49 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from stages.stage1_moeprs import MoEPRS
 from models import incremental_r2
+from scipy.stats import chi2
 
+def _z(a):
+    return (a - a.mean()) / (a.std() + 1e-13)
+
+def _r2(X, r):
+    X = np.column_stack([np.ones(len(r)), X])
+    b = np.linalg.lstsq(X, r, rcond=None)[0]
+    return 1 - ((r - X @ b) ** 2).sum() / ((r - r.mean()) ** 2).sum()
+
+def extra_diagnostics(S, C, y, pred, genetic, gain, n_pc = 3, n_bins = 5):
+    n = len(y)
+    resid = y - pred
+
+    # PRS x PC, checks if residuals depend on score x ancestry
+    Sz = np.column_stack([_z(S[:, k]) for k in range(S.shape[1])])
+    P = np.column_stack([_z(C[:, 2 + j]) for j in range(n_pc)])
+    inter = np.column_stack([Sz[:, k] * P[:, j] for k in range(Sz.shape[1]) for j in range(n_pc)])
+    main = np.column_stack([Sz, P])
+    lr = n * (_r2(np.column_stack([main, inter]), resid) - _r2(main, resid))
+    df = inter.shape[1]
+
+    # Link curvature, checks if nonlinear residuals due to non linear relationship with genetic score
+    g = _z(genetic)
+    X = np.column_stack([np.ones(n), g, g ** 2])
+    b = np.linalg.lstsq(X, resid, rcond=None)[0]
+    s2 = ((resid - X @ b) ** 2).sum() / (n - 3)
+    curv_z = b[2] / np.sqrt(s2 * np.linalg.inv(X.T @ X)[2, 2])
+    edges = np.quantile(g, np.linspace(0, 1, n_bins + 1)[1:-1])
+    q = np.digitize(g, edges)
+
+    # Ancestry region: gain vs loss compared to stage 2 by PC1 tercile to split by ancestry
+    pc1 = C[:, 2]
+    t = np.digitize(pc1, np.quantile(pc1, [1 / 3, 2 / 3]))
+
+    return {
+            'prs_x_pc_interaction_p': float(chi2.sf(lr, df)),
+            'link_curvature_z': float(curv_z),
+            'resid_mean_by_genetic_quintile': [round(float(resid[q == i].mean()), 4) for i in range(n_bins)],
+            'resid_quintile_noise_se': round(float(resid.std() / np.sqrt(n / n_bins)), 4),
+            'gain_by_pc1_tercile': [round(float(gain[t == i].mean()), 5) for i in range (3)],
+            'gain_by_pc1_tercile_se': [round(float(gain[t == i].std(ddof=1) / np.sqrt((t == i).sum())), 5) for i in range(3)]
+    }
 
 class FrozenMoE:
     def __init__(self, config):
@@ -74,6 +116,7 @@ class TrainingCVEvaluator:
                  'conditional_gain_se':float(gain.std(ddof=1)/np.sqrt(len(gain))),
                  'residual_pc1_correlation':corr(residual,self.C[:,2]),
                  'residual_genetic_squared_correlation':corr(residual,genetic**2)}
+            rec.update(extra_diagnostics(self.S, self.C, self.y, pred, genetic, gain))
             self.predictions[name]=pred
         except Exception as exc:
             rec={'name':name,'ok':False,'config':config,'reason':reason,'error':str(exc)}

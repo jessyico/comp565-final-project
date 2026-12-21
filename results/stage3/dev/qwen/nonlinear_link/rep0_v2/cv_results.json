@@ -1,0 +1,55 @@
+{
+  "proposed": "pc10_l20.01_linear_linear",
+  "selected": "pc10_l20.01_linear_linear",
+  "confirmation": {
+    "pc10_l20.01_linear_linear": {
+      "validation_mse": 0.2641382145214554,
+      "validation_incremental_r2": 0.06151773710203701
+    }
+  },
+  "confirmation_rule": "fallback if validation MSE is worse than Stage 2",
+  "candidate_evaluations": 1,
+  "fit_attempts": 4,
+  "experiments": [
+    {
+      "name": "pc10_l20.01_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Required Stage 2 baseline",
+      "oof_incremental_r2": 0.030345981467437277,
+      "oof_mse": 0.2666981620183307,
+      "paired_mse_gain": 0.0,
+      "conditional_gain_se": 0.0,
+      "residual_pc1_correlation": -0.009436933236368902,
+      "residual_genetic_squared_correlation": 0.0316898956713178,
+      "prs_x_pc_interaction_p": 0.6033837424738848,
+      "link_curvature_z": 1.3837448926550993,
+      "resid_mean_by_genetic_quintile": [
+        0.0347,
+        -0.0346,
+        0.0105,
+        -0.0074,
+        0.0089
+      ],
+      "resid_quintile_noise_se": 0.0258,
+      "gain_by_pc1_tercile": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 1.4382643999997526,
+      "candidate_evaluations_used": 1,
+      "total_fit_attempts": 3
+    }
+  ]
+}

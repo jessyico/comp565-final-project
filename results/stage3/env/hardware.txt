@@ -1,0 +1,20 @@
+﻿
+Name                            NumberOfCores NumberOfLogicalProcessors
+----                            ------------- -------------------------
+Intel(R) Core(TM) Ultra 7 255HX            20                        20
+
+
+RAM_GB: 31.4
+
+Name                              
+----                              
+NVIDIA GeForce RTX 5070 Laptop GPU
+Intel(R) Graphics                 
+
+
+
+Caption                   Version   
+-------                   -------   
+Microsoft Windows 11 Home 10.0.26200
+
+
