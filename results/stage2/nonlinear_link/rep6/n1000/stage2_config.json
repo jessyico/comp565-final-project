@@ -5,7 +5,7 @@
   "n_em": 40,
   "seed": 0,
   "n_iter": 40,
-  "shared_residual_variance": 0.23747518880435675,
+  "shared_residual_variance": 0.23927251925675963,
   "experts": [
     "EUR_viprs",
     "AFR_viprs",
