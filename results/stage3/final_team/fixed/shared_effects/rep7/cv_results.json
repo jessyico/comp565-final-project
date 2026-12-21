@@ -1,0 +1,499 @@
+{
+  "proposed": "pc3_l20.01_quadratic_power",
+  "selected": "pc10_l20.01_linear_linear",
+  "confirmation": {
+    "pc10_l20.01_linear_linear": {
+      "validation_mse": 0.2329069822847497,
+      "validation_incremental_r2": 0.1497297474949032
+    },
+    "pc3_l20.01_quadratic_power": {
+      "validation_mse": 0.23556220362646982,
+      "validation_incremental_r2": 0.14187573333874803
+    }
+  },
+  "confirmation_rule": "fallback if validation MSE is worse than Stage 2",
+  "candidate_evaluations": 12,
+  "fit_attempts": 38,
+  "experiments": [
+    {
+      "name": "pc10_l20.01_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 0.01,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Required Stage 2 baseline",
+      "oof_incremental_r2": 0.17708804438521764,
+      "oof_mse": 0.22046604954417848,
+      "paired_mse_gain": 0.0,
+      "conditional_gain_se": 0.0,
+      "residual_pc1_correlation": 0.013511406936761151,
+      "residual_genetic_squared_correlation": -0.005748735429346971,
+      "prs_x_pc_interaction_p": 0.18899641117137744,
+      "link_curvature_z": -0.22848323977893717,
+      "resid_mean_by_genetic_quintile": [
+        -0.0001,
+        0.0063,
+        -0.0073,
+        0.0063,
+        -0.0154
+      ],
+      "resid_quintile_noise_se": 0.0235,
+      "gain_by_pc1_tercile": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 1.636274599994067,
+      "candidate_evaluations_used": 1,
+      "total_fit_attempts": 3
+    },
+    {
+      "name": "pc3_l21_linear_power",
+      "ok": true,
+      "config": {
+        "n_pc": 3,
+        "l2_gate": 1.0,
+        "gate": "linear",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.16280189556326063,
+      "oof_mse": 0.22509048520998176,
+      "paired_mse_gain": -0.004624435665803251,
+      "conditional_gain_se": 0.0016755399286976075,
+      "residual_pc1_correlation": 0.002183368800588308,
+      "residual_genetic_squared_correlation": -0.02770954319390443,
+      "prs_x_pc_interaction_p": 2.1752217118871633e-08,
+      "link_curvature_z": -1.2063958897430782,
+      "resid_mean_by_genetic_quintile": [
+        -0.0403,
+        -0.0129,
+        -0.0088,
+        0.0196,
+        0.0298
+      ],
+      "resid_quintile_noise_se": 0.0237,
+      "gain_by_pc1_tercile": [
+        -0.00224,
+        -0.00158,
+        -0.01005
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0026,
+        0.00261,
+        0.00341
+      ],
+      "seconds": 0.6523687999870162,
+      "candidate_evaluations_used": 2,
+      "total_fit_attempts": 6
+    },
+    {
+      "name": "pc3_l21_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 3,
+        "l2_gate": 1.0,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.16400955250397087,
+      "oof_mse": 0.22442968793409768,
+      "paired_mse_gain": -0.003963638389919194,
+      "conditional_gain_se": 0.001483145198350143,
+      "residual_pc1_correlation": 0.003238815343050118,
+      "residual_genetic_squared_correlation": -0.027735018190079917,
+      "prs_x_pc_interaction_p": 3.542884988484447e-09,
+      "link_curvature_z": -1.2045394792769466,
+      "resid_mean_by_genetic_quintile": [
+        -0.0141,
+        -0.0009,
+        -0.0184,
+        0.0281,
+        -0.0009
+      ],
+      "resid_quintile_noise_se": 0.0237,
+      "gain_by_pc1_tercile": [
+        -0.00186,
+        0.00019,
+        -0.01022
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00231,
+        0.00222,
+        0.00308
+      ],
+      "seconds": 0.6288432000146713,
+      "candidate_evaluations_used": 3,
+      "total_fit_attempts": 9
+    },
+    {
+      "name": "pc3_l20.1_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 3,
+        "l2_gate": 0.1,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1692348728340859,
+      "oof_mse": 0.22285286628133158,
+      "paired_mse_gain": -0.0023868167371531046,
+      "conditional_gain_se": 0.001252006916645241,
+      "residual_pc1_correlation": 0.004421916668173953,
+      "residual_genetic_squared_correlation": -0.026577718886089254,
+      "prs_x_pc_interaction_p": 1.238661437281155e-06,
+      "link_curvature_z": -1.1541558587694594,
+      "resid_mean_by_genetic_quintile": [
+        -0.0189,
+        0.0001,
+        -0.0059,
+        0.0114,
+        0.0063
+      ],
+      "resid_quintile_noise_se": 0.0236,
+      "gain_by_pc1_tercile": [
+        -0.00089,
+        0.00084,
+        -0.00711
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.0021,
+        0.00194,
+        0.00243
+      ],
+      "seconds": 0.8950326000049245,
+      "candidate_evaluations_used": 4,
+      "total_fit_attempts": 12
+    },
+    {
+      "name": "pc5_l20.001_linear_power",
+      "ok": true,
+      "config": {
+        "n_pc": 5,
+        "l2_gate": 0.001,
+        "gate": "linear",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1744348759201796,
+      "oof_mse": 0.22131688753355638,
+      "paired_mse_gain": -0.0008508379893778938,
+      "conditional_gain_se": 0.0013756157475333975,
+      "residual_pc1_correlation": 0.011968950546732972,
+      "residual_genetic_squared_correlation": -0.013433588750047519,
+      "prs_x_pc_interaction_p": 0.7717793844207741,
+      "link_curvature_z": -0.5939974863210244,
+      "resid_mean_by_genetic_quintile": [
+        -0.0153,
+        -0.0066,
+        -0.015,
+        0.0374,
+        -0.0111
+      ],
+      "resid_quintile_noise_se": 0.0235,
+      "gain_by_pc1_tercile": [
+        -0.00184,
+        -0.00084,
+        0.00013
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00236,
+        0.00239,
+        0.00239
+      ],
+      "seconds": 1.6162865000078455,
+      "candidate_evaluations_used": 5,
+      "total_fit_attempts": 15
+    },
+    {
+      "name": "pc5_l20.001_quadratic_power",
+      "ok": true,
+      "config": {
+        "n_pc": 5,
+        "l2_gate": 0.001,
+        "gate": "quadratic",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1592831589294682,
+      "oof_mse": 0.22665706133245633,
+      "paired_mse_gain": -0.00619101178827784,
+      "conditional_gain_se": 0.002169821468803728,
+      "residual_pc1_correlation": 0.012431554605677433,
+      "residual_genetic_squared_correlation": -0.013370860892723348,
+      "prs_x_pc_interaction_p": 0.8238637291988439,
+      "link_curvature_z": -0.6087568552775311,
+      "resid_mean_by_genetic_quintile": [
+        0.0284,
+        -0.0421,
+        0.0097,
+        0.0289,
+        -0.0423
+      ],
+      "resid_quintile_noise_se": 0.0238,
+      "gain_by_pc1_tercile": [
+        -0.0088,
+        -0.00756,
+        -0.00222
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00478,
+        0.00303,
+        0.00322
+      ],
+      "seconds": 1.7304491000249982,
+      "candidate_evaluations_used": 6,
+      "total_fit_attempts": 18
+    },
+    {
+      "name": "pc10_l21_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 1.0,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.16404453357423254,
+      "oof_mse": 0.22441819167343374,
+      "paired_mse_gain": -0.00395214212925526,
+      "conditional_gain_se": 0.0014741030183922671,
+      "residual_pc1_correlation": 0.0033503218122460567,
+      "residual_genetic_squared_correlation": -0.027312145423738002,
+      "prs_x_pc_interaction_p": 3.638494692669495e-09,
+      "link_curvature_z": -1.1836965300157203,
+      "resid_mean_by_genetic_quintile": [
+        -0.0129,
+        -0.0006,
+        -0.0194,
+        0.0292,
+        -0.0025
+      ],
+      "resid_quintile_noise_se": 0.0237,
+      "gain_by_pc1_tercile": [
+        -0.00183,
+        0.00018,
+        -0.01019
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00229,
+        0.0022,
+        0.00307
+      ],
+      "seconds": 0.7107544000027701,
+      "candidate_evaluations_used": 7,
+      "total_fit_attempts": 21
+    },
+    {
+      "name": "pc3_l20.01_quadratic_power",
+      "ok": true,
+      "config": {
+        "n_pc": 3,
+        "l2_gate": 0.01,
+        "gate": "quadratic",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1788698446274638,
+      "oof_mse": 0.2198779389986001,
+      "paired_mse_gain": 0.0005881105455784286,
+      "conditional_gain_se": 0.0014816662413169037,
+      "residual_pc1_correlation": 0.0046683043678093315,
+      "residual_genetic_squared_correlation": -0.018885061602436793,
+      "prs_x_pc_interaction_p": 0.3324309950200956,
+      "link_curvature_z": -0.8440908094401431,
+      "resid_mean_by_genetic_quintile": [
+        -0.0133,
+        -0.0397,
+        0.0033,
+        0.0274,
+        0.0075
+      ],
+      "resid_quintile_noise_se": 0.0234,
+      "gain_by_pc1_tercile": [
+        -3e-05,
+        0.00013,
+        0.00167
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00271,
+        0.00242,
+        0.00257
+      ],
+      "seconds": 1.6451920999970753,
+      "candidate_evaluations_used": 8,
+      "total_fit_attempts": 24
+    },
+    {
+      "name": "pc5_l20.1_linear_linear",
+      "ok": true,
+      "config": {
+        "n_pc": 5,
+        "l2_gate": 0.1,
+        "gate": "linear",
+        "expert": "linear"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1694522433273684,
+      "oof_mse": 0.22278250127202454,
+      "paired_mse_gain": -0.0023164517278460597,
+      "conditional_gain_se": 0.0012219445382337598,
+      "residual_pc1_correlation": 0.005061056365188134,
+      "residual_genetic_squared_correlation": -0.02406251870449796,
+      "prs_x_pc_interaction_p": 1.3428976788219791e-06,
+      "link_curvature_z": -1.0297304876356963,
+      "resid_mean_by_genetic_quintile": [
+        -0.0207,
+        0.0054,
+        -0.0231,
+        0.0265,
+        0.0049
+      ],
+      "resid_quintile_noise_se": 0.0236,
+      "gain_by_pc1_tercile": [
+        -0.00075,
+        0.00077,
+        -0.00696
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00201,
+        0.0019,
+        0.0024
+      ],
+      "seconds": 1.0217042000149377,
+      "candidate_evaluations_used": 9,
+      "total_fit_attempts": 27
+    },
+    {
+      "name": "pc2_l20.1_quadratic_power",
+      "ok": true,
+      "config": {
+        "n_pc": 2,
+        "l2_gate": 0.1,
+        "gate": "quadratic",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.1701204857159445,
+      "oof_mse": 0.2227838717637306,
+      "paired_mse_gain": -0.002317822219552098,
+      "conditional_gain_se": 0.0014410974695607697,
+      "residual_pc1_correlation": 0.002979052811079226,
+      "residual_genetic_squared_correlation": -0.026950041238447155,
+      "prs_x_pc_interaction_p": 5.222863687670584e-05,
+      "link_curvature_z": -1.1791012410666168,
+      "resid_mean_by_genetic_quintile": [
+        -0.0333,
+        -0.0179,
+        -0.0045,
+        0.0142,
+        0.03
+      ],
+      "resid_quintile_noise_se": 0.0236,
+      "gain_by_pc1_tercile": [
+        -0.00185,
+        0.00028,
+        -0.00539
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00255,
+        0.00236,
+        0.00257
+      ],
+      "seconds": 1.4511137999943458,
+      "candidate_evaluations_used": 10,
+      "total_fit_attempts": 30
+    },
+    {
+      "name": "pc3_l20.1_quadratic_power",
+      "ok": true,
+      "config": {
+        "n_pc": 3,
+        "l2_gate": 0.1,
+        "gate": "quadratic",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.17404415160011832,
+      "oof_mse": 0.22155540207673147,
+      "paired_mse_gain": -0.0010893525325529883,
+      "conditional_gain_se": 0.0014001411728917727,
+      "residual_pc1_correlation": 0.0026231225254498072,
+      "residual_genetic_squared_correlation": -0.02270332285035749,
+      "prs_x_pc_interaction_p": 0.00029082202447144856,
+      "link_curvature_z": -0.9751710053195275,
+      "resid_mean_by_genetic_quintile": [
+        -0.0298,
+        -0.0202,
+        -0.0114,
+        0.0195,
+        0.0301
+      ],
+      "resid_quintile_noise_se": 0.0235,
+      "gain_by_pc1_tercile": [
+        -0.00174,
+        0.00061,
+        -0.00214
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00266,
+        0.00232,
+        0.00228
+      ],
+      "seconds": 1.5532336999895051,
+      "candidate_evaluations_used": 11,
+      "total_fit_attempts": 33
+    },
+    {
+      "name": "pc10_l21_linear_power",
+      "ok": true,
+      "config": {
+        "n_pc": 10,
+        "l2_gate": 1.0,
+        "gate": "linear",
+        "expert": "power"
+      },
+      "reason": "Fixed seeded random order",
+      "oof_incremental_r2": 0.16285765016567733,
+      "oof_mse": 0.22507224563342795,
+      "paired_mse_gain": -0.004606196089249463,
+      "conditional_gain_se": 0.0016676805120320777,
+      "residual_pc1_correlation": 0.0022662774111907626,
+      "residual_genetic_squared_correlation": -0.027249370735421243,
+      "prs_x_pc_interaction_p": 2.2245177331964426e-08,
+      "link_curvature_z": -1.183016215156188,
+      "resid_mean_by_genetic_quintile": [
+        -0.0426,
+        -0.0072,
+        -0.0121,
+        0.0179,
+        0.0314
+      ],
+      "resid_quintile_noise_se": 0.0237,
+      "gain_by_pc1_tercile": [
+        -0.00222,
+        -0.00159,
+        -0.01001
+      ],
+      "gain_by_pc1_tercile_se": [
+        0.00258,
+        0.0026,
+        0.0034
+      ],
+      "seconds": 0.6686739000142552,
+      "candidate_evaluations_used": 12,
+      "total_fit_attempts": 36
+    }
+  ]
+}
